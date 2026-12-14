@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.logic</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.logic</strong></td>
+<td class="extra"><a href="..">index</a><br><a href="file:///c:/users/butyr/pycharmprojects/worldle-game/src/logic.py">c:\users\butyr\pycharmprojects\worldle-game\src\logic.py</a></td></tr></table>
+    <p><span class="code">Модуль&nbsp;чистой&nbsp;логики&nbsp;игры.<br>
+Теперь&nbsp;поддерживает&nbsp;слова&nbsp;любой&nbsp;длины&nbsp;(4,&nbsp;5,&nbsp;6&nbsp;и&nbsp;т.д.),&nbsp;а&nbsp;не&nbsp;только&nbsp;5&nbsp;букв</span></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="src.logic.html#GameLogic">GameLogic</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="GameLogic">class <strong>GameLogic</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">Класс&nbsp;со&nbsp;статическим&nbsp;методом&nbsp;проверки&nbsp;слов<br>
+Статический&nbsp;метод&nbsp;не&nbsp;требует&nbsp;создания&nbsp;экземпляра&nbsp;класса<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Static methods defined here:<br>
+<dl><dt><a name="GameLogic-check_word"><strong>check_word</strong></a>(secret_word: str, guess_word: str) -&gt; list[str]</dt><dd><span class="code">Сравнивает&nbsp;загаданное&nbsp;слово&nbsp;с&nbsp;введённым&nbsp;пользователем<br>
+&nbsp;<br>
+Аргументы:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;secret_word&nbsp;(str):&nbsp;Секретное&nbsp;слово&nbsp;(любой&nbsp;длины).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;guess_word&nbsp;(str):&nbsp;Попытка&nbsp;игрока.<br>
+&nbsp;<br>
+Возвращает:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list[str]:&nbsp;Список&nbsp;статусов&nbsp;длиной&nbsp;len(secret_word):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'correct'&nbsp;&nbsp;&nbsp;&nbsp;—&nbsp;буква&nbsp;на&nbsp;своём&nbsp;месте&nbsp;(зелёная)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'wrong_spot'&nbsp;—&nbsp;буква&nbsp;есть&nbsp;в&nbsp;слове,&nbsp;но&nbsp;не&nbsp;на&nbsp;этом&nbsp;месте&nbsp;(жёлтая)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'wrong'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;—&nbsp;буквы&nbsp;нет&nbsp;в&nbsp;слове&nbsp;(серая)</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>
