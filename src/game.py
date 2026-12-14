@@ -4,11 +4,22 @@
 """
 import pygame
 import sys
+import logging
+import json
+import os
 from src.settings import *
 from src.logic import GameLogic
 from src.ui_elements import Grid, TextInput
 from src.keyboard import Keyboard
 
+
+# Настройка логирования в файл logs/game.log
+os.makedirs("logs", exist_ok=True)
+logging.basicConfig(
+    filename="logs/game.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 class Game:
     """
@@ -117,6 +128,8 @@ class Game:
             self.state = "END"
             self.message = f"ПРОИГРЫШ! Слово было: {self.secret_word}"
 
+        logging.info(f"Попытка: {guess}, результат: {result}, состояние: {self.state}")
+
     def draw(self, dt: float):
         """Отрисовывает всё в зависимости от состояния игры"""
 
@@ -149,6 +162,19 @@ class Game:
                 restart_text = self.font_small.render("Нажмите ПРОБЕЛ для рестарта", True, BLACK)
                 self.screen.blit(restart_text, (WIDTH // 2 - restart_text.get_width() // 2, 520))
 
+    def save_game(self) -> None:
+        """Сохраняет текущее состояние игры в saves/save.json."""
+        os.makedirs("saves", exist_ok=True)
+        data = {
+            "secret_word": self.secret_word,
+            "state": self.state,
+            "message": self.message,
+            "current_row": self.grid.current_row,
+        }
+        with open("saves/save.json", "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        logging.info("Игра сохранена в saves/save.json")
+
     def reset_game(self) -> None:
         """
         Сбрасывает игру в начальное состояние.
@@ -159,3 +185,4 @@ class Game:
         self.keyboard = Keyboard()
         self.message = ""
         self.secret_word = ""
+        self.save_game()

@@ -1,43 +1,47 @@
 """
-Модуль экранной клавы
-Позволяет игроку вводить слова с помощью мыши
+Модуль экранной клавиатуры.
+Использует наследование: класс Button наследуется от UIElement из ui_elements.py
+и вызывает родительский __init__ через super()
 """
+
 import pygame
 from src.settings import *
+from src.ui_elements import UIElement
 
 
-class Button:
-    """Класс одной кнопки на клаве"""
+class Button(UIElement):
+    """
+    Класс одной кнопки на экранной клавиатуре
+    Наследует прямоугольник (self.rect) от UIElement
+    """
 
     def __init__(self, text: str, x: int, y: int, w: int, h: int):
-        self.text = text
-        self.rect = pygame.Rect(x, y, w, h)
-        self.color = DARK_GREY
-        self.text_color = WHITE
+        # Вызов конструктора родительского класса UIElement (принцип DRY и super())
+        super().__init__(x, y, w, h)
+        self.text = text # Надпись на кнопке буква или ВВОД/<-
+        self.color = DARK_GREY  # Цвет кнопки по умолчанию
+        self.text_color = WHITE  # Цвет текста на кнопке
 
-    # добавлен параметр mouse_pos и подсветка при наведении
-    def draw(self, screen: pygame.Surface, font: pygame.font.Font, mouse_pos=None):
-        """Отрисовка кнопки с hover-эффектом (подсветка при наведении)"""
-        color = self.color # локальная переменная для цвета
+    def __str__(self) -> str:
+        return f"Button('{self.text}')" # Магический метод для красивого вывода кнопки
 
-        # если мышь над кнопкой - осветляем фон на 30 единиц
-        if mouse_pos and self.rect.collidepoint(mouse_pos):
-            color = tuple(min(255, c + 30) for c in self.color)
-
-        pygame.draw.rect(screen, color, self.rect, border_radius=5) # self.color -> color
+    def draw(self, screen: pygame.Surface, font: pygame.font.Font):
+        """Отрисовывает кнопку и центрирует текст внутри нее"""
+        pygame.draw.rect(screen, self.color, self.rect, border_radius=5)
         text_surface = font.render(self.text, True, self.text_color)
         text_rect = text_surface.get_rect(center=self.rect.center)
         screen.blit(text_surface, text_rect)
 
+
 class Keyboard:
     """
-    Класс всей клавы
-    Генерит кнопки и хранит их в списке
+    Класс виртуальной клавиатуры с русской раскладкой.
+    Хранит список кнопок и обрабатывает клики мыши.
     """
 
     def __init__(self):
-        self.buttons = []
-        self.enabled = True # флаг активности клавиатуры (для защиты от кликов после END)
+        self.buttons = [] # Список объектов Button
+        # Строки букв русской раскладки
         self.rows = [
             "ЙЦУКЕНГШЩЗХЪ",
             "ФЫВАПРОЛДЖЭ",
@@ -46,9 +50,13 @@ class Keyboard:
         self.create_buttons()
 
     def create_buttons(self):
-        """Автоматом создает кнопки по заданным строкам"""
+        """
+        Автоматически рассчитывает координаты и создает кнопки для каждой буквы,
+        а также добавляет служебные кнопки ВВОД Enter и <- Backspace
+        """
         for row_idx, row_text in enumerate(self.rows):
-            row_width = len(row_text) * (KEY_WIDTH + KEY_MARGIN) - KEY_MARGIN # выч ширину строки, чтобы отцентрировать её
+            # Вычисляем общую ширину ряда, чтобы отцентрировать его по горизонтали
+            row_width = len(row_text) * (KEY_WIDTH + KEY_MARGIN) - KEY_MARGIN
             start_x = (WIDTH - row_width) // 2
 
             for col_idx, letter in enumerate(row_text):
@@ -56,21 +64,21 @@ class Keyboard:
                 y = KEY_START_Y + row_idx * (KEY_HEIGHT + KEY_MARGIN)
                 self.buttons.append(Button(letter, x, y, KEY_WIDTH, KEY_HEIGHT))
 
-        enter_y = KEY_START_Y + 2 * (KEY_HEIGHT + KEY_MARGIN) # add кнопки ВВОД Enter и BACKSPACE стрелка
+        # Координата Y для нижнего ряда со служебными кнопками
+        enter_y = KEY_START_Y + 2 * (KEY_HEIGHT + KEY_MARGIN)
+
+        # Кнопка ВВОД (справа внизу)
         self.buttons.append(Button("ВВОД", WIDTH - 75, enter_y, 65, KEY_HEIGHT))
+        # Кнопка удаления/Backspace (слева внизу)
         self.buttons.append(Button("<-", 10, enter_y, 65, KEY_HEIGHT))
 
     def handle_click(self, pos: tuple[int, int]) -> str | None:
         """
-        Проверка, попал ли клик мыши по какой-то кнопке
-        Возврат текста кнопки или спец-код (ENTER, BACKSPACE)
+        Проверяет, попал ли клик мыши (pos) в какую-либо кнопку.
+        Возвращает 'BACKSPACE', 'ENTER', саму букву или None, если клик мимо.
         """
-
-        if not self.enabled: # если клава отключена - игнор клик
-            return None
-
         for btn in self.buttons:
-            if btn.rect.collidepoint(pos): # collidepoint проверяет, находится ли точка внутри прямоугольника
+            if btn.rect.collidepoint(pos):
                 if btn.text == "<-":
                     return "BACKSPACE"
                 elif btn.text == "ВВОД":
@@ -80,30 +88,21 @@ class Keyboard:
 
     def update_key_colors(self, guess_word: str, result_list: list[str]):
         """
-        Обновляет цвета кнопок на клаве в зависимости от введенного слова
-        Это улучшение интерфейса, чтобы игрок видел, какие буквы уже юзанные
+        Подсвечивает кнопки клавиатуры после проверки слова
+        Приоритет цветов: Зеленый > Желтый > Серый
         """
         for i, letter in enumerate(guess_word):
             status = result_list[i]
-            for btn in self.buttons: # поиск кнопки с такой буквой
+            for btn in self.buttons:
                 if btn.text == letter:
-                    if status == 'correct': # логика приоритета цветов: green - yellow - grey
+                    if status == 'correct':
                         btn.color = GREEN
                     elif status == 'wrong_spot' and btn.color != GREEN:
                         btn.color = YELLOW
                     elif status == 'wrong' and btn.color not in [GREEN, YELLOW]:
                         btn.color = GREY
 
-    def reset(self):
-        """Сбрасывает цвета всех кнопок в исходное состояние (без пересоздания объектов)"""
+    def draw(self, screen: pygame.Surface, font: pygame.font.Font):
+        """Отрисовывает все кнопки клавиатуры"""
         for btn in self.buttons:
-            btn.color = DARK_GREY
-            btn.text_color = WHITE
-        self.enabled = True
-
-    def draw(self, screen: pygame.Surface, font: pygame.font.Font): # получаем позицию мыши и передаём в каждую кнопку
-        """Отрисовывает все кнопки с учётом наведения мыши"""
-        mouse_pos = pygame.mouse.get_pos()
-        for btn in self.buttons:
-            btn.draw(screen, font, mouse_pos) #добавлен 3-й аргумент
-
+            btn.draw(screen, font)

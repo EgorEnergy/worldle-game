@@ -1,0 +1,18 @@
+2026-12-14 17:17:49,875 - INFO - Попытка: ПОКОС, результат: ['wrong', 'correct', 'wrong_spot', 'correct', 'correct'], состояние: PLAY
+2026-12-14 17:17:51,790 - INFO - Попытка: ПОНОС, результат: ['wrong', 'correct', 'wrong', 'correct', 'correct'], состояние: PLAY
+2026-12-14 17:17:55,061 - INFO - Попытка: ТОРОС, результат: ['wrong', 'correct', 'wrong', 'correct', 'correct'], состояние: PLAY
+2026-12-14 17:17:58,181 - INFO - Попытка: ПОКОС, результат: ['wrong', 'correct', 'wrong_spot', 'correct', 'correct'], состояние: PLAY
+2026-12-14 17:18:03,388 - INFO - Попытка: КОЛОС, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 17:22:41,178 - INFO - Попытка: КРУТО, результат: ['wrong', 'wrong', 'wrong', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-14 17:22:43,752 - INFO - Попытка: ПОНЬО, результат: ['correct', 'correct', 'correct', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-14 17:22:45,885 - INFO - Попытка: ПОНИК, результат: ['correct', 'correct', 'correct', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 17:22:48,542 - INFO - Попытка: КРОЛИ, результат: ['wrong', 'wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 17:22:50,384 - INFO - Попытка: ПОНОС, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 17:22:51,447 - INFO - Игра сохранена в saves/save.json
+2026-12-14 17:28:50,558 - INFO - Попытка: ЧЕРЕП, результат: ['wrong', 'wrong', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 17:28:55,301 - INFO - Попытка: ГВОЗД, результат: ['wrong', 'wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 17:29:06,124 - INFO - Попытка: КРУТО, результат: ['correct', 'wrong', 'wrong', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-14 17:29:09,874 - INFO - Попытка: КОРНЕ, результат: ['correct', 'correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 17:29:15,665 - INFO - Попытка: КОРОБ, результат: ['correct', 'correct', 'wrong', 'correct', 'wrong'], состояние: PLAY
+2026-12-14 17:29:28,567 - INFO - Попытка: КОМПО, результат: ['correct', 'correct', 'wrong', 'wrong', 'wrong_spot'], состояние: END
+2026-12-14 17:29:32,922 - INFO - Игра сохранена в saves/save.json
