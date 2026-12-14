@@ -34,7 +34,6 @@ class Game:
         self.grid = Grid()
         self.keyboard = Keyboard()
 
-        self.error_timer = 0 # Переменная для отображения ошибки (если слово не из 5 букв)
 
     def run(self):
         """
@@ -95,7 +94,7 @@ class Game:
         """Обрабатывает попытку угадать слово"""
         guess = self.grid.get_current_guess()
 
-        if len(guess) != 5:
+        if len(guess) != GRID_COLS:
             self.message = "Недостаточно букв!"
             return
 
@@ -150,8 +149,10 @@ class Game:
                 restart_text = self.font_small.render("Нажмите ПРОБЕЛ для рестарта", True, BLACK)
                 self.screen.blit(restart_text, (WIDTH // 2 - restart_text.get_width() // 2, 520))
 
-    def reset_game(self):
-        """Сбрасывает игру в начальное состояние"""
+    def reset_game(self) -> None:
+        """
+        Сбрасывает игру в начальное состояние.
+        """
         self.state = "SETUP"
         self.text_input = TextInput(150, 350, 200, 60)
         self.grid = Grid()
