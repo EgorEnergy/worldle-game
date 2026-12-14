@@ -24,7 +24,4 @@
 ## Запуск
 ```bash
 python main.py
-
-## Тесты
-```bash
- python -m unittest discover tests  
+python -m unittest discover tests  
