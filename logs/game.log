@@ -1,0 +1,26 @@
+2026-12-14 18:11:22,285 - INFO - Загадано слово длины 6
+2026-12-14 18:11:26,408 - INFO - Попытка: ХВАТИТ, результат: ['wrong', 'wrong_spot', 'wrong', 'wrong', 'wrong_spot', 'correct'], состояние: PLAY
+2026-12-14 18:11:29,898 - INFO - Попытка: ДАВАЙК, результат: ['wrong', 'wrong', 'wrong_spot', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 18:11:36,386 - INFO - Попытка: ПРИКОЛ, результат: ['correct', 'correct', 'correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 18:11:38,478 - INFO - Попытка: ПРИНЕС, результат: ['correct', 'correct', 'correct', 'wrong', 'correct', 'wrong'], состояние: PLAY
+2026-12-14 18:11:42,376 - INFO - Попытка: ПРИЛЕГ, результат: ['correct', 'correct', 'correct', 'wrong', 'correct', 'wrong'], состояние: PLAY
+2026-12-14 18:11:44,194 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:11:44,194 - INFO - Попытка: ПРИВЕТ, результат: ['correct', 'correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 18:11:46,987 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:12:14,215 - INFO - Загадано слово длины 4
+2026-12-14 18:12:16,950 - INFO - Попытка: КРОТ, результат: ['wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 18:12:21,269 - INFO - Попытка: КОМП, результат: ['wrong', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 18:12:31,849 - INFO - Попытка: ШТОК, результат: ['wrong', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 18:12:37,656 - INFO - Попытка: ТОРТ, результат: ['wrong', 'wrong', 'wrong_spot', 'wrong'], состояние: PLAY
+2026-12-14 18:12:41,065 - INFO - Попытка: ПОРТ, результат: ['wrong', 'wrong', 'wrong_spot', 'wrong'], состояние: PLAY
+2026-12-14 18:12:57,815 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:12:57,815 - INFO - Попытка: ТИГР, результат: ['wrong', 'wrong', 'wrong', 'correct'], состояние: END
+2026-12-14 18:13:02,800 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:13:26,685 - INFO - Загадано слово длины 5
+2026-12-14 18:13:32,815 - INFO - Попытка: ЧОЛКА, результат: ['wrong', 'wrong', 'wrong', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-14 18:13:38,398 - INFO - Попытка: ТУМБА, результат: ['correct', 'wrong', 'wrong', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-14 18:13:45,920 - INFO - Попытка: ТОПОР, результат: ['correct', 'wrong', 'wrong', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-14 18:13:53,768 - INFO - Попытка: ТЕТРА, результат: ['correct', 'wrong', 'wrong', 'correct', 'wrong_spot'], состояние: PLAY
+2026-12-14 18:14:04,087 - INFO - Попытка: ТЕРЕМ, результат: ['correct', 'wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 18:14:06,903 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:14:06,903 - INFO - Попытка: ТОРКН, результат: ['correct', 'wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: END
