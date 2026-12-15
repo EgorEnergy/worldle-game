@@ -1,4 +1,4 @@
-# Worldle Game — Premium Edition
+# Worldle Game by VKB-33
 **Авторы:** Mashtaler Yegor (`EgorEnergy`) & Nastya A.A (`nastya20060708-crypto`), VKB-33
 
 Игра в стиле Wordle на Python с использованием `pygame-ce` и `unittest`.
