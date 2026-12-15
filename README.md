@@ -13,6 +13,7 @@
 - Сохранение состояния и статистики в `saves/save.json`
 - HTML-документация (`pydoc`) в папке `documents/`
 - Юнит-тесты (`unittest`) в папке `tests/`
+- Добавленна новая аватарка и аргументы командной строчки
 
 ## Структура проекта
 - `src/` — исходный код (settings, logic, ui_elements, keyboard, game)
@@ -25,3 +26,6 @@
 ```bash
 python main.py
 python -m unittest discover tests  
+python main.py --length 4
+python main.py --length 6 --rows 8
+python main.py --help
