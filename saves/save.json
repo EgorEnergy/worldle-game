@@ -1,15 +1,16 @@
 {
-    "secret_word": "ТВАРЬ",
+    "secret_word": "ПИТОН",
     "state": "END",
-    "message": "ПРОИГРЫШ! Слово было: ТВАРЬ",
-    "current_row": 6,
+    "message": "ПОБЕДА! Вы угадали слово!",
+    "current_row": 1,
     "word_length": 5,
+    "rows": 6,
     "stats": {
-        "games_played": 3,
-        "wins": 1,
-        "losses": 2,
-        "current_streak": 0,
-        "best_streak": 1,
-        "last_result": "Поражение"
+        "games_played": 12,
+        "wins": 9,
+        "losses": 3,
+        "current_streak": 3,
+        "best_streak": 5,
+        "last_result": "Победа"
     }
 }

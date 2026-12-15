@@ -24,3 +24,50 @@
 2026-12-14 18:14:04,087 - INFO - Попытка: ТЕРЕМ, результат: ['correct', 'wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: PLAY
 2026-12-14 18:14:06,903 - INFO - Игра сохранена в saves/save.json
 2026-12-14 18:14:06,903 - INFO - Попытка: ТОРКН, результат: ['correct', 'wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: END
+2026-12-14 18:24:43,428 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:24:43,429 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 18:31:51,582 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:31:51,583 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 18:54:01,778 - INFO - Игра сохранена в saves/save.json
+2026-12-14 18:54:01,778 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 20:51:47,604 - INFO - Игра сохранена в saves/save.json
+2026-12-14 20:51:47,605 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 20:52:18,021 - INFO - Загадано слово длины 4
+2026-12-14 20:52:21,238 - INFO - Попытка: КРАБ, результат: ['wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 20:52:25,480 - INFO - Попытка: РУНА, результат: ['wrong_spot', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 20:52:36,573 - INFO - Попытка: КОРТ, результат: ['wrong', 'correct', 'correct', 'wrong'], состояние: PLAY
+2026-12-14 20:52:42,287 - INFO - Попытка: ПОРТ, результат: ['wrong', 'correct', 'correct', 'wrong'], состояние: PLAY
+2026-12-14 20:52:45,084 - INFO - Попытка: ТОРТ, результат: ['wrong', 'correct', 'correct', 'wrong'], состояние: PLAY
+2026-12-14 20:52:48,690 - INFO - Игра сохранена в saves/save.json
+2026-12-14 20:52:48,691 - INFO - Попытка: МОРЕ, результат: ['correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-14 20:52:53,788 - INFO - Игра сохранена в saves/save.json
+2026-12-14 20:53:06,745 - INFO - Загадано слово длины 5
+2026-12-14 20:53:17,037 - INFO - Попытка: МОЖЕТ, результат: ['wrong', 'correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 20:53:24,216 - INFO - Попытка: ТОПОТ, результат: ['wrong', 'correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 20:53:33,527 - INFO - Попытка: КОРОБ, результат: ['correct', 'correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 20:53:37,079 - INFO - Попытка: КОНТР, результат: ['correct', 'correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 20:53:39,318 - INFO - Попытка: КОЛОС, результат: ['correct', 'correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-14 20:53:41,848 - INFO - Игра сохранена в saves/save.json
+2026-12-14 20:53:41,848 - INFO - Попытка: КОНЕЦ, результат: ['correct', 'correct', 'wrong', 'wrong', 'wrong'], состояние: END
+2026-12-15 09:28:46,036 - INFO - Загадано слово длины 5
+2026-12-15 09:28:54,581 - INFO - Попытка: КОШКА, результат: ['wrong', 'wrong', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-15 09:29:02,497 - INFO - Попытка: САПОГ, результат: ['wrong', 'wrong', 'wrong_spot', 'wrong', 'wrong'], состояние: PLAY
+2026-12-15 09:29:10,227 - INFO - Попытка: ПОЛКА, результат: ['correct', 'wrong', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-15 09:29:21,985 - INFO - Попытка: ПРИНЦ, результат: ['correct', 'correct', 'correct', 'wrong', 'wrong'], состояние: PLAY
+2026-12-15 09:29:27,230 - INFO - Игра сохранена в saves/save.json
+2026-12-15 09:29:27,231 - INFO - Попытка: ПРИВЕ, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-15 09:29:30,168 - INFO - Игра сохранена в saves/save.json
+2026-12-15 09:30:09,404 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 09:31:25,105 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:13:18,534 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:14:09,372 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:14:23,973 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:14:38,131 - INFO - Загадано слово длины 6
+2026-12-15 10:21:51,482 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:21:51,568 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:21:51,578 - INFO - Игра сохранена в saves/save.json
+2026-12-15 10:21:51,578 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-15 10:39:56,599 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:39:56,641 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-15 10:39:56,648 - INFO - Игра сохранена в saves/save.json
+2026-12-15 10:39:56,648 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
