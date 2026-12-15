@@ -26,7 +26,14 @@
 ```bash
 python main.py
 python -m unittest discover tests  
+
 python main.py --length 4
 python main.py --length 6 --rows 8
 python main.py --help
+
 python -m unittest discover tests -v
+
+python -m unittest tests.test_logic -v
+python -m unittest tests.test_game -v
+python -m unittest tests.test_ui_elements -v
+python -m unittest tests.test_keyboard -v
