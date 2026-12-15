@@ -20,11 +20,11 @@
 ## Скриншот
 
 <p align="center">
-  <img src="assets/img.png" alt="Скриншот игры Worldle Game" width="460" />
+  <img src="[https://videovssylku.ru/i/screenshot.3Vw9k](https://fotovssylku.ru/i/screenshot.8pNCy)" alt="Скриншот игры Worldle Game" width="460" />
 </p>
 
 <p align="center">
-  <img src="assets/img_1.png" alt="Скриншот личного кабинета Worldle Game" width="460" />
+  <img src="https://fotovssylku.ru/i/profile.8pNxh" alt="Скриншот личного кабинета Worldle Game" width="460" />
 </p>
 
 ---
