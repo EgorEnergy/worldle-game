@@ -17,18 +17,6 @@
 
 ---
 
-## Скриншот
-
-<p align="center">
-  <img src="[https://videovssylku.ru/i/screenshot.3Vw9k](https://fotovssylku.ru/i/screenshot.8pNCy)" alt="Скриншот игры Worldle Game" width="460" />
-</p>
-
-<p align="center">
-  <img src="https://fotovssylku.ru/i/profile.8pNxh" alt="Скриншот личного кабинета Worldle Game" width="460" />
-</p>
-
----
-
 ## Возможности
 
 ### Игровой процесс
