@@ -1,15 +1,15 @@
 {
-    "secret_word": "ПИТОН",
-    "state": "END",
-    "message": "ПОБЕДА! Вы угадали слово!",
-    "current_row": 1,
-    "word_length": 5,
+    "secret_word": "",
+    "state": "SETUP",
+    "message": "",
+    "current_row": 0,
+    "word_length": 4,
     "rows": 6,
     "stats": {
-        "games_played": 12,
-        "wins": 9,
+        "games_played": 13,
+        "wins": 10,
         "losses": 3,
-        "current_streak": 3,
+        "current_streak": 4,
         "best_streak": 5,
         "last_result": "Победа"
     }
