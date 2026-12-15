@@ -8,14 +8,15 @@
 <table class="heading">
 <tr class="heading-text decor">
 <td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.game</strong></td>
-<td class="extra"><a href="..">index</a><br><a href="file:///c:/users/butyr/pycharmprojects/worldle-game/src/game.py">c:\users\butyr\pycharmprojects\worldle-game\src\game.py</a></td></tr></table>
-    <p><span class="code">Главный&nbsp;модуль&nbsp;игры&nbsp;(премиальная&nbsp;версия).<br>
-Добавлено:<br>
-1.&nbsp;Выбор&nbsp;длины&nbsp;слова&nbsp;(4,&nbsp;5,&nbsp;6)&nbsp;на&nbsp;старте.<br>
-2.&nbsp;Премиальный&nbsp;тёмный&nbsp;интерфейс&nbsp;с&nbsp;шапкой,&nbsp;вкладками&nbsp;и&nbsp;карточками.<br>
-3.&nbsp;Вкладка&nbsp;«Личный&nbsp;кабинет»&nbsp;со&nbsp;статистикой&nbsp;из&nbsp;saves/save.json.<br>
-4.&nbsp;Вкладка&nbsp;«Другие&nbsp;игры»&nbsp;(анонсы&nbsp;игр&nbsp;в&nbsp;разработке).<br>
-Игровой&nbsp;цикл&nbsp;соответствует&nbsp;Pygame.pdf:&nbsp;while&nbsp;running,&nbsp;clock.tick(FPS),&nbsp;flip().</span></p>
+<td class="extra"><a href=".">index</a><br><a href="file:///c:/users/butyr/pycharmprojects/worldle-game/src/game.py">c:\users\butyr\pycharmprojects\worldle-game\src\game.py</a></td></tr></table>
+    <p><span class="code">Главный&nbsp;модуль&nbsp;игры<br>
+Поддерживает:<br>
+1.&nbsp;Запуск&nbsp;с&nbsp;параметрами&nbsp;из&nbsp;CLI&nbsp;(длина&nbsp;слова&nbsp;4/5/6,&nbsp;количество&nbsp;попыток)<br>
+2.&nbsp;Премиальный&nbsp;тёмный&nbsp;интерфейс&nbsp;с&nbsp;шапкой,&nbsp;вкладками&nbsp;и&nbsp;карточками<br>
+3.&nbsp;Кастомную&nbsp;аватарку&nbsp;игрока&nbsp;(assets/avatar.png&nbsp;или&nbsp;.jpg)&nbsp;в&nbsp;окне&nbsp;и&nbsp;в&nbsp;профиле<br>
+4.&nbsp;Вкладку&nbsp;«Профиль»&nbsp;со&nbsp;статистикой&nbsp;из&nbsp;saves/save.json<br>
+5.&nbsp;Вкладку&nbsp;«Другие&nbsp;игры»&nbsp;с&nbsp;прогресс-барами&nbsp;проектов&nbsp;в&nbsp;разработке<br>
+Игровой&nbsp;цикл&nbsp;соответствует&nbsp;Pygame.pdf:&nbsp;while&nbsp;running,&nbsp;clock.tick(FPS),&nbsp;flip()</span></p>
 <p>
 <table class="section">
 <tr class="decor pkg-content-decor heading-text">
@@ -47,39 +48,50 @@
 <td class="section-title" colspan=3>&nbsp;<br><a name="Game">class <strong>Game</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
     
 <tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
-<td class="decor title-decor" colspan=2><span class="code">Главный&nbsp;класс,&nbsp;управляющий&nbsp;игрой&nbsp;и&nbsp;навигацией&nbsp;по&nbsp;вкладкам.<br>&nbsp;</span></td></tr>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Game">Game</a>(word_length:&nbsp;int&nbsp;=&nbsp;5,&nbsp;rows:&nbsp;int&nbsp;=&nbsp;6)<br>
+&nbsp;<br>
+Главный&nbsp;класс,&nbsp;управляющий&nbsp;игрой,&nbsp;вкладками&nbsp;и&nbsp;настройками<br>&nbsp;</span></td></tr>
 <tr><td>&nbsp;</td>
 <td class="singlecolumn">Methods defined here:<br>
-<dl><dt><a name="Game-__init__"><strong>__init__</strong></a>(self)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+<dl><dt><a name="Game-__init__"><strong>__init__</strong></a>(self, word_length: int = 5, rows: int = 6)</dt><dd><span class="code">Инициализация&nbsp;игры.<br>
+Аргументы&nbsp;имеют&nbsp;значения&nbsp;по&nbsp;умолчанию,&nbsp;чтобы&nbsp;старые&nbsp;тесты&nbsp;<a href="#Game">Game</a>()&nbsp;работали.</span></dd></dl>
 
-<dl><dt><a name="Game-build_length_buttons"><strong>build_length_buttons</strong></a>(self)</dt><dd><span class="code">Создаёт&nbsp;кнопки&nbsp;выбора&nbsp;длины&nbsp;слова&nbsp;(4,&nbsp;5,&nbsp;6)&nbsp;с&nbsp;центрированием.</span></dd></dl>
+<dl><dt><a name="Game-build_length_buttons"><strong>build_length_buttons</strong></a>(self)</dt><dd><span class="code">Создаёт&nbsp;кнопки&nbsp;выбора&nbsp;длины&nbsp;слова&nbsp;(4,&nbsp;5,&nbsp;6).</span></dd></dl>
 
 <dl><dt><a name="Game-draw"><strong>draw</strong></a>(self, dt: float)</dt><dd><span class="code">Роутинг&nbsp;отрисовки&nbsp;по&nbsp;активной&nbsp;вкладке.</span></dd></dl>
 
-<dl><dt><a name="Game-draw_background"><strong>draw_background</strong></a>(self)</dt><dd><span class="code">Рисует&nbsp;премиальный&nbsp;фон&nbsp;с&nbsp;градиентной&nbsp;полосой&nbsp;и&nbsp;декоративными&nbsp;пятнами.</span></dd></dl>
+<dl><dt><a name="Game-draw_background"><strong>draw_background</strong></a>(self)</dt><dd><span class="code">Рисует&nbsp;премиальный&nbsp;фон&nbsp;с&nbsp;градиентной&nbsp;полосой&nbsp;и&nbsp;декоративными&nbsp;окружностями.</span></dd></dl>
 
 <dl><dt><a name="Game-draw_card"><strong>draw_card</strong></a>(self, rect: pygame.Rect, title: str | None = None)</dt><dd><span class="code">Рисует&nbsp;карточку&nbsp;с&nbsp;тенью,&nbsp;фоном,&nbsp;рамкой&nbsp;и&nbsp;опциональным&nbsp;заголовком.</span></dd></dl>
 
 <dl><dt><a name="Game-draw_game_screen"><strong>draw_game_screen</strong></a>(self, dt: float)</dt><dd><span class="code">Отрисовка&nbsp;экрана&nbsp;игры&nbsp;(SETUP&nbsp;/&nbsp;PLAY&nbsp;/&nbsp;END).</span></dd></dl>
 
-<dl><dt><a name="Game-draw_header"><strong>draw_header</strong></a>(self)</dt><dd><span class="code">Рисует&nbsp;верхнюю&nbsp;панель&nbsp;с&nbsp;логотипом&nbsp;и&nbsp;вкладками.</span></dd></dl>
+<dl><dt><a name="Game-draw_header"><strong>draw_header</strong></a>(self)</dt><dd><span class="code">Рисует&nbsp;верхнюю&nbsp;панель&nbsp;с&nbsp;вкладками.</span></dd></dl>
 
 <dl><dt><a name="Game-draw_other_games_screen"><strong>draw_other_games_screen</strong></a>(self)</dt><dd><span class="code">Отрисовка&nbsp;вкладки&nbsp;«Другие&nbsp;игры»&nbsp;(анонсы&nbsp;проектов&nbsp;в&nbsp;разработке).</span></dd></dl>
 
-<dl><dt><a name="Game-draw_profile_screen"><strong>draw_profile_screen</strong></a>(self)</dt><dd><span class="code">Отрисовка&nbsp;вкладки&nbsp;«Личный&nbsp;кабинет»&nbsp;со&nbsp;статистикой&nbsp;игрока.</span></dd></dl>
+<dl><dt><a name="Game-draw_profile_screen"><strong>draw_profile_screen</strong></a>(self)</dt><dd><span class="code">Отрисовка&nbsp;вкладки&nbsp;«Личный&nbsp;кабинет»&nbsp;со&nbsp;статистикой&nbsp;и&nbsp;аватаркой.</span></dd></dl>
+
+<dl><dt><a name="Game-get_asset_path"><strong>get_asset_path</strong></a>(self, filename: str) -&gt; str</dt><dd><span class="code">Возвращает&nbsp;путь&nbsp;к&nbsp;файлу&nbsp;из&nbsp;папки&nbsp;assets.<br>
+Учитывает&nbsp;работу&nbsp;как&nbsp;из&nbsp;PyCharm,&nbsp;так&nbsp;и&nbsp;из&nbsp;собранного&nbsp;.exe&nbsp;(PyInstaller).</span></dd></dl>
 
 <dl><dt><a name="Game-handle_event"><strong>handle_event</strong></a>(self, event: pygame.event.Event)</dt><dd><span class="code">Обрабатывает&nbsp;события&nbsp;мыши&nbsp;и&nbsp;клавиатуры&nbsp;для&nbsp;всех&nbsp;вкладок.</span></dd></dl>
 
-<dl><dt><a name="Game-load_stats"><strong>load_stats</strong></a>(self) -&gt; dict</dt><dd><span class="code">Читает&nbsp;saves/save.json&nbsp;и&nbsp;возвращает&nbsp;словарь&nbsp;статистики.<br>
-Если&nbsp;файла&nbsp;нет&nbsp;или&nbsp;ключей&nbsp;нет&nbsp;—&nbsp;подставляет&nbsp;значения&nbsp;по&nbsp;умолчанию.</span></dd></dl>
+<dl><dt><a name="Game-load_avatar_image"><strong>load_avatar_image</strong></a>(self) -&gt; pygame.Surface | None</dt><dd><span class="code">Ищет&nbsp;assets/avatar.png&nbsp;(или&nbsp;.jpg/.jpeg)&nbsp;и&nbsp;загружает&nbsp;картинку.<br>
+Если&nbsp;файла&nbsp;нет&nbsp;—&nbsp;возвращает&nbsp;None&nbsp;(игра&nbsp;нарисует&nbsp;заглушку&nbsp;с&nbsp;буквой&nbsp;W).</span></dd></dl>
 
-<dl><dt><a name="Game-reset_game"><strong>reset_game</strong></a>(self) -&gt; None</dt><dd><span class="code">Сбрасывает&nbsp;партию&nbsp;в&nbsp;SETUP,&nbsp;сохраняя&nbsp;выбранную&nbsp;длину&nbsp;слова.</span></dd></dl>
+<dl><dt><a name="Game-load_stats"><strong>load_stats</strong></a>(self) -&gt; dict</dt><dd><span class="code">Читает&nbsp;saves/save.json&nbsp;и&nbsp;возвращает&nbsp;словарь&nbsp;статистики.</span></dd></dl>
 
-<dl><dt><a name="Game-run"><strong>run</strong></a>(self)</dt><dd><span class="code">Главный&nbsp;игровой&nbsp;цикл</span></dd></dl>
+<dl><dt><a name="Game-make_circle_avatar"><strong>make_circle_avatar</strong></a>(self, image: pygame.Surface, size: int = 64) -&gt; pygame.Surface</dt><dd><span class="code">Обрезает&nbsp;квадратную/прямоугольную&nbsp;аватарку&nbsp;в&nbsp;круг&nbsp;размера&nbsp;size&nbsp;x&nbsp;size.<br>
+Использует&nbsp;альфа-канал&nbsp;и&nbsp;режим&nbsp;BLEND_RGBA_MULT.</span></dd></dl>
+
+<dl><dt><a name="Game-reset_game"><strong>reset_game</strong></a>(self) -&gt; None</dt><dd><span class="code">Сбрасывает&nbsp;партию&nbsp;в&nbsp;SETUP,&nbsp;сохраняя&nbsp;выбранную&nbsp;длину&nbsp;слова&nbsp;и&nbsp;rows.</span></dd></dl>
+
+<dl><dt><a name="Game-run"><strong>run</strong></a>(self)</dt><dd><span class="code">Главный&nbsp;игровой&nbsp;цикл&nbsp;по&nbsp;Pygame.pdf</span></dd></dl>
 
 <dl><dt><a name="Game-save_game"><strong>save_game</strong></a>(self) -&gt; None</dt><dd><span class="code">Сохраняет&nbsp;текущее&nbsp;состояние&nbsp;игры&nbsp;и&nbsp;статистику&nbsp;в&nbsp;saves/save.json.</span></dd></dl>
 
-<dl><dt><a name="Game-select_word_length"><strong>select_word_length</strong></a>(self, length: int)</dt><dd><span class="code">Меняет&nbsp;выбранную&nbsp;длину&nbsp;слова&nbsp;и&nbsp;синхронизирует&nbsp;поле&nbsp;ввода.</span></dd></dl>
+<dl><dt><a name="Game-select_word_length"><strong>select_word_length</strong></a>(self, length: int)</dt><dd><span class="code">Меняет&nbsp;выбранную&nbsp;длину&nbsp;слова&nbsp;и&nbsp;синхронизирует&nbsp;поле&nbsp;ввода/сетку.</span></dd></dl>
 
 <dl><dt><a name="Game-submit_guess"><strong>submit_guess</strong></a>(self)</dt><dd><span class="code">Проверяет&nbsp;введённое&nbsp;слово&nbsp;(совместимо&nbsp;с&nbsp;существующими&nbsp;тестами).</span></dd></dl>
 
