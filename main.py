@@ -6,8 +6,16 @@
     python main.py --help
 """
 import argparse
+import ctypes
 from src.game import Game
 from src.settings import WORD_LENGTHS, DEFAULT_WORD_LENGTH, GRID_ROWS
+
+# Устанавливаем AppUserModelID для Windows, чтобы на панели задач
+# отображалась иконка игры, а не стандартная иконка Python.
+try:
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("worldle.game.premium.v1")
+except Exception:
+    pass
 
 
 def parse_arguments() -> argparse.Namespace:
