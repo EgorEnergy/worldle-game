@@ -1,0 +1,44 @@
+# Название нашего CI-пайплайна (отображается во вкладке Actions)
+name: Python CI - Unit Tests and CLI
+
+# Триггеры: когда запускать робота
+on:
+  push:
+    branches: [ main ]          # при каждом пуше в main
+  pull_request:
+    branches: [ main ]          # и при каждом Pull Request в main
+
+jobs:
+  test:
+    # Берём чистую виртуальную машину GitHub с Ubuntu Linux
+    runs-on: ubuntu-latest
+
+    # Глобальные переменные окружения для всех шагов
+    env:
+      SDL_VIDEODRIVER: dummy    # Pygame работает без монитора (headless)
+      SDL_AUDIODRIVER: dummy    # И без звуковой карты
+
+    steps:
+      # 1. Скачиваем код нашего репозитория в виртуальную машину
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Устанавливаем Python 3.12 (стабильная версия с готовыми колёсами pygame-ce)
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 3. Обновляем pip и ставим зависимости из requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4. Запускаем все юнит-тесты (12 штук) в подробном режиме
+      - name: Run unit tests
+        run: python -m unittest discover tests -v
+
+      # 5. Проверяем, что CLI-аргументы argparse работают (выводит справку и выходит с кодом 0)
+      - name: Check CLI help
+        run: python main.py --help
