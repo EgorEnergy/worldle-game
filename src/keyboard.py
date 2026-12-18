@@ -1,7 +1,7 @@
 """
 Модуль экранной клавиатуры.
 Button наследуется от UIElement, использует super().
-Обновлён визуальный стиль под премиальную тёмную тему.
+визуальный стиль под премиальную тёмную тему.
 """
 
 import pygame
@@ -29,15 +29,12 @@ class Button(UIElement):
         shadow = self.rect.move(0, 2) # Тень
         pygame.draw.rect(screen, (10, 13, 24), shadow, border_radius=8)
 
-        # Основной фон кнопки (меняется при подсветке букв)
-        pygame.draw.rect(screen, self.color, self.rect, border_radius=8)
+        pygame.draw.rect(screen, self.color, self.rect, border_radius=8) # осн фон кнопки (меняется при подсв букв)
 
-        # Тонкая рамка для премиального вида
-        border_color = CARD_BORDER if self.color == DARK_GREY else WHITE
+        border_color = CARD_BORDER if self.color == DARK_GREY else WHITE # Тонкая рамка для премиального вида
         pygame.draw.rect(screen, border_color, self.rect, 1, border_radius=8)
 
-        # Текст
-        text_surface = font.render(self.text, True, self.text_color)
+        text_surface = font.render(self.text, True, self.text_color) # Текст
         text_rect = text_surface.get_rect(center=self.rect.center)
         screen.blit(text_surface, text_rect)
 
@@ -68,14 +65,12 @@ class Keyboard:
                 self.buttons.append(Button(letter, x, y, KEY_WIDTH, KEY_HEIGHT))
 
         enter_y = KEY_START_Y + 2 * (KEY_HEIGHT + KEY_MARGIN)
-        # Кнопка ВВОД
-        self.buttons.append(Button("ВВОД", WIDTH - 78, enter_y, 68, KEY_HEIGHT))
-        # Кнопка удаления
-        self.buttons.append(Button("<-", 10, enter_y, 68, KEY_HEIGHT))
+        self.buttons.append(Button("ВВОД", WIDTH - 78, enter_y, 68, KEY_HEIGHT)) # Кнопка ВВОД
+        self.buttons.append(Button("<-", 10, enter_y, 68, KEY_HEIGHT)) # Кнопка удаления
 
     def handle_click(self, pos: tuple[int, int]) -> str | None:
         """Возвращает код нажатой кнопки: 'BACKSPACE', 'ENTER', букву или None."""
-        for btn in self.buttons:
+        for btn in self.buttons: # тут вводится попытка с клавы
             if btn.rect.collidepoint(pos):
                 if btn.text == "<-":
                     return "BACKSPACE"

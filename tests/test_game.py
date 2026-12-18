@@ -2,7 +2,7 @@ import unittest
 import sys
 import os
 
-os.environ["SDL_VIDEODRIVER"] = "dummy"
+os.environ["SDL_VIDEODRIVER"] = "dummy" # работают на фоне без окна
 import pygame
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -22,21 +22,14 @@ class TestGame(unittest.TestCase):
 
     def test_submit_correct_word(self):
         """Проверка победы при вводе правильного слова"""
-        # Принудительно ставим состояние PLAY
-        self.game.state = "PLAY"
+        self.game.state = "PLAY"  # Принудительно ставим состояние PLAY
         self.game.secret_word = "ПИТОН"
 
-        # Имитируем ввод букв П-И-Т-О-Н в сетку
-        for letter in "ПИТОН":
+        for letter in "ПИТОН": # Имитируем ввод букв П-И-Т-О-Н в сетку
             self.game.grid.add_letter(letter)
-
-        # Вызываем метод проверки
-        self.game.submit_guess()
-
-        # Проверяем, что игра перешла в состояние END (победа)
-        self.assertEqual(self.game.state, "END")
+        self.game.submit_guess() # Вызываем метод проверки
+        self.assertEqual(self.game.state, "END") # Проверяем, что игра перешла в состояние END (победа)
         self.assertIn("ПОБЕДА", self.game.message)
-
 
 if __name__ == '__main__':
     unittest.main()

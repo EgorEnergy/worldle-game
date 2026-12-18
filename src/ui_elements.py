@@ -19,12 +19,11 @@ class UIElement:
     """
 
     def __init__(self, x: int, y: int, w: int, h: int):
-        # Прямоугольник Pygame: координаты левого верхнего угла + ширина/высота
-        self.rect = pygame.Rect(x, y, w, h)
+        # Прямоугол Pygame: коорды левого верхнего угла + ширина/высота
+        self.rect = pygame.Rect(x, y, w, h) # общий прямоугольник
 
     def __str__(self) -> str:
-        # Магический метод: вызывается автоматически при print(obj)
-        return (
+        return ( # Магический метод: вызывается автоматически при print(obj)
             f"{self.__class__.__name__}"
             f"(x={self.rect.x}, y={self.rect.y}, "
             f"w={self.rect.width}, h={self.rect.height})"
@@ -48,20 +47,16 @@ class StyledButton(UIElement):
 
     def draw(self, screen: pygame.Surface, font: pygame.font.Font, active: bool = False):
         """Рисует кнопку с тенью, рамкой и активным состоянием."""
-        # Тень под кнопкой для объёма
-        shadow = self.rect.move(0, 3)
+        shadow = self.rect.move(0, 3) # Тень под кнопкой для объёма
         pygame.draw.rect(screen, (10, 13, 24), shadow, border_radius=10)
 
-        # Цвет фона: если active — акцентный, иначе переданный
-        color = ACCENT if active else self.bg_color
+        color = ACCENT if active else self.bg_color # Цвет фона: если active - акцентный, иначе переданный
         pygame.draw.rect(screen, color, self.rect, border_radius=10)
 
-        # Тонкая рамка
-        border_color = ACCENT_HOVER if active else CARD_BORDER
+        border_color = ACCENT_HOVER if active else CARD_BORDER # Тонкая рамка
         pygame.draw.rect(screen, border_color, self.rect, 1, border_radius=10)
 
-        # Текст по центру
-        surf = font.render(self.text, True, self.text_color)
+        surf = font.render(self.text, True, self.text_color) # Текст по центру
         rect = surf.get_rect(center=self.rect.center)
         screen.blit(surf, rect)
 
@@ -77,8 +72,7 @@ class Cell(UIElement):
     """
 
     def __init__(self, x: int, y: int, size: int):
-        # Вызов родительского конструктора через super()
-        super().__init__(x, y, size, size)
+        super().__init__(x, y, size, size) # Вызов родительского конструктора MRO resolution order
         self.letter = "" # Введённая буква
         self.color = LIGHT_GREY # Цвет фона клетки
         self.text_color = BLACK # Цвет буквы
@@ -88,19 +82,13 @@ class Cell(UIElement):
 
     def draw(self, screen: pygame.Surface, font: pygame.font.Font):
         """Отрисовка клетки: тень, фон, рамка, буква по центру."""
-        # Небольшая тень
-        shadow = self.rect.move(0, 3)
+        shadow = self.rect.move(0, 3) # Небольшая тень
         pygame.draw.rect(screen, (10, 13, 24), shadow, border_radius=10)
-
-        # Фон клетки
-        pygame.draw.rect(screen, self.color, self.rect, border_radius=10)
-
-        # Рамка (чуть светлее фона)
-        border = CARD_BORDER if self.color == LIGHT_GREY else WHITE
+        pygame.draw.rect(screen, self.color, self.rect, border_radius=10) # Фон клетки
+        border = CARD_BORDER if self.color == LIGHT_GREY else WHITE # Рамка (чуть светлее фона)
         pygame.draw.rect(screen, border, self.rect, 1, border_radius=10)
 
-        # Буква по центру, если она есть
-        if self.letter:
+        if self.letter: # Буква по центру, если она есть
             text_surface = font.render(self.letter, True, self.text_color)
             text_rect = text_surface.get_rect(center=self.rect.center)
             screen.blit(text_surface, text_rect)
@@ -119,13 +107,11 @@ class Grid:
         self.current_row = 0
         self.current_col = 0
 
-        # Динамически центрируем сетку по горизонтали под выбранную длину слова
-        total_width = cols * CELL_SIZE + (cols - 1) * CELL_MARGIN
+        total_width = cols * CELL_SIZE + (cols - 1) * CELL_MARGIN # Динамич центр сетку по гориз под выбр длину слова
         start_x = (WIDTH - total_width) // 2
         start_y = GRID_START_Y
 
-        # Создаём клетки вложенными циклами
-        for row in range(rows):
+        for row in range(rows): # Создаём клетки вложенными циклами
             row_cells = []
             for col in range(cols):
                 x = start_x + col * (CELL_SIZE + CELL_MARGIN)
@@ -134,8 +120,7 @@ class Grid:
             self.cells.append(row_cells)
 
     def __len__(self) -> int:
-        # Магический метод: len(grid) вернёт общее число клеток
-        return self.rows * self.cols
+        return self.rows * self.cols # Магический метод: len(grid) вернёт общее число клеток
 
     def add_letter(self, letter: str):
         """Добавляет букву в текущую строку."""
@@ -149,13 +134,15 @@ class Grid:
             self.current_col -= 1
             self.cells[self.current_row][self.current_col].letter = ""
 
-    def get_current_guess(self) -> str:
+    def get_current_guess(self) -> str: # собирается итоговое слово
         """Возвращает набранное слово в текущей строке."""
         return "".join([cell.letter for cell in self.cells[self.current_row]])
+    # Он берёт текущую строку self.current_row, собирает буквы всех клеток этой строки в одну строку и возвращает её.
+    # Вызывается этот метод в Game.submit_guess() src/game
 
     def update_colors(self, result_list: list[str]):
         """Красит клетки строки по статусам и переводит курсор на следующую строку."""
-        for col in range(self.cols):
+        for col in range(self.cols): # подсветка букв
             status = result_list[col]
             cell = self.cells[self.current_row][col]
             if status == 'correct':
@@ -188,7 +175,7 @@ class TextInput(UIElement):
         super().__init__(x, y, w, h)
         self.text = ""
         self.active = True
-        self.max_len = max_len  # Максимальная длина слова
+        self.max_len = max_len # Макс длина слова
 
     def handle_event(self, event: pygame.event.Event) -> str | None:
         """
@@ -201,15 +188,13 @@ class TextInput(UIElement):
             elif event.key == pygame.K_RETURN:
                 return self.text
             else:
-                # Добавляем только буквы, не превышая max_len
-                if len(self.text) < self.max_len and event.unicode.isalpha():
+                if len(self.text) < self.max_len and event.unicode.isalpha(): # Добавляем только буквы, не превышая max_len
                     self.text += event.unicode.upper()
         return None
 
     def draw(self, screen: pygame.Surface, font: pygame.font.Font):
         """Рисует поле ввода в стиле карточки."""
-        # Фон поля
-        pygame.draw.rect(screen, NAV_BG, self.rect, border_radius=10)
+        pygame.draw.rect(screen, NAV_BG, self.rect, border_radius=10) # Фон поля
         pygame.draw.rect(screen, ACCENT, self.rect, 2, border_radius=10) # Акцентная рамка
         text_surface = font.render(self.text, True, WHITE)  # Текст по центру
         text_rect = text_surface.get_rect(center=self.rect.center)

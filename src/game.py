@@ -9,6 +9,9 @@
 Игровой цикл соответствует Pygame.pdf: while running, clock.tick(FPS), flip()
 """
 
+# «Мозг» и главный цикл: состояния (SETUP/PLAY/END), вкладки (GAME/PROFILE/OTHER), загрузка аватарки,
+# сохранения, статистика, отрисовка экранов.
+
 import pygame
 import sys
 import logging
@@ -27,14 +30,13 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
-
 class Game:
     """Главный класс, управляющий игрой, вкладками и настройками"""
 
     def __init__(self, word_length: int = DEFAULT_WORD_LENGTH, rows: int = GRID_ROWS):
         """
         Инициализация игры.
-        Аргументы имеют значения по умолчанию, чтобы старые тесты Game() работали.
+        Аргументы имеют значения по умолчанию, чтобы старые тесты Game() работали
         """
         pygame.init()
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -50,7 +52,7 @@ class Game:
         self.state = "SETUP" # Фаза игры (совместимость с тестами): SETUP -> PLAY -> END
         self.tab = "GAME" # Активная вкладка интерфейса: GAME, PROFILE, OTHER
 
-        # Параметры из CLI (если передана некорректная длина , то берём дефолт)
+        # Параметры из CLI (если передана некорр длина , то берём дефолт)
         self.word_length = word_length if word_length in WORD_LENGTHS else DEFAULT_WORD_LENGTH
         self.grid_rows = rows if rows > 0 else GRID_ROWS
 
@@ -76,7 +78,7 @@ class Game:
             StyledButton("Другие игры", 340, 14, 160, 42, NAV_BG, BLACK),
         ]
 
-        self.reset_stats_btn = StyledButton( # Кнопка сброса статистики в профиле
+        self.reset_stats_btn = StyledButton( # Кнопка сброса статы в профиле
             "Сброс статистики", 160, 680, 200, 46, (90, 35, 45), WHITE
         )
 
@@ -85,17 +87,16 @@ class Game:
     def get_asset_path(self, filename: str) -> str: # работаем с аватаркой
         """
         Возвращает путь к файлу из папки assets.
-        Учитывает работу как из PyCharm, так и из собранного .exe (PyInstaller).
+        Учитывает работу как из PyCharm, так и из собранного .exe (PyInstaller)
         """
-        # Если программа запущена как .exe, PyInstaller распаковывает файлы в sys._MEIPASS
-        if hasattr(sys, "_MEIPASS"):
+        if hasattr(sys, "_MEIPASS"): # Если программа запущена как .exe, PyInstaller распаковывает файлы в sys._MEIPASS
             return os.path.join(sys._MEIPASS, "assets", filename)
         return os.path.join("assets", filename)
 
     def load_avatar_image(self) -> pygame.Surface | None:
         """
-        Ищет assets/avatar.png (или .jpg/.jpeg) и загружает картинку.
-        Если файла нет — возвращает None (игра нарисует заглушку с буквой W).
+        Ищет assets/avatar.png (или .jpg/.jpeg) и загружает картинку
+        Если файла нет - возвращает None (игра нарисует заглушку с буквой W)
         """
         for ext in ("png", "jpg", "jpeg"):
             path = self.get_asset_path(f"avatar.{ext}")
@@ -119,8 +120,7 @@ class Game:
         mask = pygame.Surface((size, size), pygame.SRCALPHA) # Рисуем круглую белую маску
         pygame.draw.circle(mask, (255, 255, 255, 255), (size // 2, size // 2), size // 2)
 
-        # Умножаем альфу картинки на маску — углы становятся прозрачными
-        avatar_surf.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+        avatar_surf.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT) # * альфу картинки на маску = углы прозрачные
         return avatar_surf
 
     def load_stats(self) -> dict: # работаем со статистикой и сохраняем
@@ -227,7 +227,7 @@ class Game:
             btn.draw(self.screen, self.font_small, active=active)
 
     def run(self): # игровой цикл
-        """Главный игровой цикл по Pygame.pdf"""
+        """Главный игровой цикл как в Pygame.pdf"""
         running = True
         while running:
             dt = self.clock.tick(FPS) / 1000
@@ -254,7 +254,7 @@ class Game:
                     self.tab = tabs[i]
                     return
 
-        if self.tab == "GAME":
+        if self.tab == "GAME": # !!! тут загадывается слово тут реализованна игровая логика
             if self.state == "SETUP":
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     for idx, btn in enumerate(self.length_buttons):
@@ -273,8 +273,8 @@ class Game:
                     else:
                         self.message = f"Слово должно быть из {self.word_length} букв!"
 
-            elif self.state == "PLAY":
-                if event.type == pygame.KEYDOWN:
+            elif self.state == "PLAY": # тут происходит запись слов и тут реализованна игровая логика
+                if event.type == pygame.KEYDOWN: # с физич клавы
                     if event.key == pygame.K_BACKSPACE:
                         self.grid.remove_letter()
                     elif event.key == pygame.K_RETURN:
@@ -282,7 +282,7 @@ class Game:
                     elif event.unicode.isalpha() and len(event.unicode) > 0:
                         self.grid.add_letter(event.unicode.upper())
 
-                if event.type == pygame.MOUSEBUTTONDOWN:
+                if event.type == pygame.MOUSEBUTTONDOWN: # с экранной клавы
                     key = self.keyboard.handle_click(event.pos)
                     if key == "BACKSPACE":
                         self.grid.remove_letter()
@@ -322,7 +322,7 @@ class Game:
             return
 
         self.message = ""
-        result = GameLogic.check_word(self.secret_word, guess)
+        result = GameLogic.check_word(self.secret_word, guess) # это чистая логика в src/logic
         self.grid.update_colors(result)
         self.keyboard.update_key_colors(guess, result)
 
@@ -430,10 +430,8 @@ class Game:
         card = pygame.Rect(35, 100, WIDTH - 70, 560)
         self.draw_card(card, "Личный кабинет")
 
-        # Отрисовка аватарки: либо круглая картинка, либо заглушка с буквой W
-        if self.avatar_circle is not None:
-            # Светящееся кольцо вокруг аватарки
-            pygame.draw.circle(self.screen, ACCENT, (95, 200), 36)
+        if self.avatar_circle is not None: # Отрисовка аватарки: либо круглая картинка / заглушка с буквой W
+            pygame.draw.circle(self.screen, ACCENT, (95, 200), 36) # светлое кольцо вокруг аватарки
             pygame.draw.circle(self.screen, WHITE, (95, 200), 34)
             self.screen.blit(self.avatar_circle, (95 - 32, 200 - 32))
         else:
@@ -443,7 +441,7 @@ class Game:
 
         name = self.font_medium.render("Игрок Worldle", True, WHITE)
         self.screen.blit(name, (145, 178))
-        role = self.font_tiny.render("Premium Member • Статистика", True, TEXT_MUTED)
+        role = self.font_tiny.render("Аккаунт - Статистика", True, TEXT_MUTED)
         self.screen.blit(role, (145, 205))
 
         played = self.stats.get("games_played", 0)

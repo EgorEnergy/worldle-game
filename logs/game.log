@@ -84,3 +84,34 @@
 2026-12-15 11:19:36,368 - INFO - Игра сохранена в saves/save.json
 2026-12-15 11:19:36,368 - INFO - Попытка: ПОКА, результат: ['correct', 'correct', 'correct', 'correct'], состояние: END
 2026-12-15 11:19:38,053 - INFO - Игра сохранена в saves/save.json
+2026-12-17 22:50:34,049 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-17 22:50:46,349 - INFO - Загадано слово длины 4
+2026-12-17 22:50:47,890 - INFO - Попытка: КАРП, результат: ['correct', 'wrong', 'wrong', 'wrong'], состояние: PLAY
+2026-12-17 22:50:49,261 - INFO - Попытка: НОЛЬ, результат: ['wrong_spot', 'correct', 'wrong', 'correct'], состояние: PLAY
+2026-12-17 22:50:52,060 - INFO - Попытка: КОЛЬ, результат: ['correct', 'correct', 'wrong', 'correct'], состояние: PLAY
+2026-12-17 22:50:55,151 - INFO - Игра сохранена в saves/save.json
+2026-12-17 22:50:55,151 - INFO - Попытка: КОНЬ, результат: ['correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-17 22:50:57,993 - INFO - Игра сохранена в saves/save.json
+2026-12-17 22:54:53,805 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-17 22:54:53,845 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-17 22:54:53,853 - INFO - Игра сохранена в saves/save.json
+2026-12-17 22:54:53,853 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-18 00:02:36,932 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-18 00:02:48,571 - INFO - Загадано слово длины 5
+2026-12-18 00:02:51,568 - INFO - Попытка: ПЛАТО, результат: ['wrong', 'wrong', 'wrong', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-18 00:02:55,183 - INFO - Попытка: ОБХКТ, результат: ['wrong_spot', 'wrong', 'wrong', 'wrong_spot', 'wrong'], состояние: PLAY
+2026-12-18 00:03:02,073 - INFO - Попытка: КОРКА, результат: ['correct', 'correct', 'correct', 'wrong', 'wrong'], состояние: PLAY
+2026-12-18 00:03:14,347 - INFO - Попытка: КОРТЕ, результат: ['correct', 'correct', 'correct', 'wrong', 'wrong_spot'], состояние: PLAY
+2026-12-18 00:03:22,650 - INFO - Попытка: КОРЕТ, результат: ['correct', 'correct', 'correct', 'correct', 'wrong'], состояние: PLAY
+2026-12-18 00:03:26,910 - INFO - Игра сохранена в saves/save.json
+2026-12-18 00:03:26,910 - INFO - Попытка: КОРЕН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-18 00:03:30,578 - INFO - Игра сохранена в saves/save.json
+2026-12-18 00:08:27,347 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-18 00:08:27,380 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-18 00:08:27,386 - INFO - Игра сохранена в saves/save.json
+2026-12-18 00:08:27,386 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END
+2026-12-18 08:35:54,937 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-18 08:41:55,449 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-18 08:41:55,491 - INFO - Аватарка загружена: assets\avatar.png
+2026-12-18 08:41:55,499 - INFO - Игра сохранена в saves/save.json
+2026-12-18 08:41:55,499 - INFO - Попытка: ПИТОН, результат: ['correct', 'correct', 'correct', 'correct', 'correct'], состояние: END

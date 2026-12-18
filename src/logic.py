@@ -1,5 +1,5 @@
 """
-Модуль чистой логики игры.
+Модуль чистой логики игры. Сравнивает слова.
 Теперь поддерживает слова любой длины (4, 5, 6 и т.д.), а не только 5 букв
 """
 
@@ -25,31 +25,22 @@ class GameLogic:
                 'wrong_spot' — буква есть в слове, но не на этом месте (жёлтая)
                 'wrong'      — буквы нет в слове (серая)
         """
-        # Приводим к верхнему регистру для регистронезависимости
-        secret_word = secret_word.upper()
+        secret_word = secret_word.upper() # Приводим к верхнему регистру для регистронезависимости
         guess_word = guess_word.upper()
 
-        # Длина слова теперь динамическая (вместо жёсткой пятёрки)
-        length = len(secret_word)
+        length = len(secret_word) # Длина слова теперь динамич
+        result = ['wrong'] * length # Изначально считаем все буквы неправ
+        secret_used = [False] * length # смотрим, какие буквы секр слова уже учтены (для дубликов)
 
-        # Изначально считаем все буквы неправильными
-        result = ['wrong'] * length
-
-        # Отслеживаем, какие буквы секретного слова уже учтены (для дубликатов)
-        secret_used = [False] * length
-
-        # Точные совпадения (зелёный цвет)
-        for i in range(length):
+        for i in range(length): # Точные совпадения (зелёный цвет)
             if i < len(guess_word) and guess_word[i] == secret_word[i]:
                 result[i] = 'correct'
                 secret_used[i] = True
 
-        # Буквы есть в слове, но стоят на других местах (жёлтый цвет)
-        for i in range(length):
+        for i in range(length): # Буквы есть в слове, но стоят на других местах (жёлтый цвет)
             if i < len(guess_word) and result[i] == 'wrong':
                 for j in range(length):
-                    # Если буква ещё не использована и совпадает с буквой секрета
-                    if not secret_used[j] and guess_word[i] == secret_word[j]:
+                    if not secret_used[j] and guess_word[i] == secret_word[j]: # Если буква ещё не юзана и совпад с буквой секрета
                         result[i] = 'wrong_spot'
                         secret_used[j] = True
                         break

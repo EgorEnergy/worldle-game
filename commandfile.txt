@@ -1,0 +1,83 @@
+python main.py
+python main.py --length 4
+python main.py --length 6 --rows 8
+python main.py --help
+
+python -m unittest discover tests -v
+python -m unittest tests.test_logic -v
+python -m unittest tests.test_game -v
+
+python -m pydoc src.logic.GameLogic.check_word
+python -c "from src.game import Game; help(Game.submit_guess)"
+
+git rev-list --count HEAD
+git branch -a
+git log --format="%an | %s"
+python -c "import pygame; print(pygame.__version__); print(pygame.version.ver)"
+
+python -c "from src.game import Game; print(Game.run.__doc__)"
+
+
+1. Запуск программы
+
+Функция parse_arguments() в main.py — читает аргументы --length и --rows.
+
+Класс Game → метод __init__() (src/game.py) — создаёт окно, загружает аватарку, статистику, создаёт объекты TextInput, Grid, Keyboard.
+
+Класс Game → метод run() — запускает главный цикл while running: события → отрисовка → display.flip().
+
+2. Выбор длины и загадывание слова (экран SETUP)
+
+Класс Game → метод handle_event() ловит клики и нажатия клавиш.
+
+Клик по кнопке длины: класс StyledButton → метод is_clicked() проверяет попадание → вызывается Game.select_word_length(), который меняет word_length и пересоздаёт сетку.
+
+Ввод букв: класс TextInput → метод handle_event() добавляет буквы (до max_len).
+
+Нажатие Enter: TextInput.handle_event() возвращает слово → Game.handle_event() сохраняет его в self.secret_word и меняет state = "PLAY".
+
+3. Ввод попытки (экран PLAY)
+
+С физической клавиатуры: Game.handle_event() вызывает Grid.add_letter() или Grid.remove_letter().
+
+С экранной клавиатуры: класс Keyboard → метод handle_click() возвращает букву или ENTER/BACKSPACE → Game.handle_event() передаёт это в Grid.add_letter() / Grid.remove_letter() / submit_guess().
+
+4. Сборка слова и проверка
+
+Класс Game → метод submit_guess():
+
+Вызывает Grid.get_current_guess() — собирает буквы текущей строки в строку.
+Вызывает GameLogic.check_word(secret, guess) (класс GameLogic, метод check_word(), src/logic.py) — возвращает список статусов (correct / wrong_spot / wrong).
+5. Подсветка букв
+
+Класс Grid → метод update_colors(result) — красит клетки текущей строки и сдвигает курсор на следующую строку.
+
+Класс Keyboard → метод update_key_colors(guess, result) — красит клавиши на экранной клавиатуре.
+
+6. Победа, поражение, сохранение
+
+Всё ещё в Game.submit_guess():
+
+Если guess == secret_word → state = "END", вызывается Game.update_stats(won=True).
+
+Если попытки кончились → state = "END", Game.update_stats(won=False).
+
+Класс Game → метод update_stats() обновляет статистику и вызывает Game.save_game() (пишет saves/save.json).
+
+Класс Game → метод reset_game() (по Пробелу) возвращает state = "SETUP" и пересоздаёт Grid, TextInput, Keyboard.
+
+7. Отрисовка (каждый кадр)
+
+Класс Game → метод draw() выбирает экран по self.tab и вызывает:
+
+draw_game_screen() → внутри Grid.draw() → Cell.draw() и Keyboard.draw() → Button.draw().
+
+draw_profile_screen() → рисует аватарку и карточки статистики.
+
+draw_other_games_screen() → рисует карточки будущих игр.
+
+Коротко цепочкой:
+main.py → Game.__init__ → Game.run → Game.handle_event → TextInput.handle_event / Grid.add_letter / Keyboard.handle_click →
+ Game.submit_guess → Grid.get_current_guess → GameLogic.check_word → Grid.update_colors / Keyboard.update_key_colors →
+ Game.update_stats → Game.save_game.
+

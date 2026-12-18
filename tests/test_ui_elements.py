@@ -39,8 +39,7 @@ class TestUIElements(unittest.TestCase):
     def test_text_input(self):
         """Тест поля ввода"""
         t_input = TextInput(0, 0, 100, 50)
-        # Эмулируем нажатие клавиши "А"
-        event = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_a, unicode="А")
+        event = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_a, unicode="А") # Эмулируем нажатие клавиши "А"
         t_input.handle_event(event)
         self.assertEqual(t_input.text, "А")
 
